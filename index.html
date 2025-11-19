@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>خدمات الشركة - ذكاء اصطناعي</title>
+<style>
+    body { font-family: Arial; background: #f7f7f7; margin: 0; padding: 0; }
+    header { background: #333; color: #fff; padding: 20px; text-align: center; }
+    .services {
+        display: flex; gap: 20px; padding: 30px; justify-content: center; flex-wrap: wrap;
+    }
+    .card {
+        background: white; padding: 20px; width: 260px; border-radius: 10px;
+        box-shadow: 0 0 10px #ddd; text-align: center;
+    }
+    #chat-box {
+        width: 80%; margin: 30px auto; background: #fff;
+        padding: 20px; border-radius: 10px; box-shadow: 0 0 10px #ddd;
+    }
+    #messages { height: 250px; overflow-y: auto; border: 1px solid #ccc; padding: 10px; margin-bottom: 10px; }
+    input { width: 80%; padding: 10px; }
+    button { padding: 10px 20px; }
+    footer { background: #222; color: #fff; padding: 10px; text-align: center; }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>خدمات الشركة</h1>
+    <p>اسأل الذكاء الاصطناعي عن أي خدمة</p>
+</header>
+
+<div class="services">
+    <div class="card">
+        <h3>الخدمة 1</h3>
+        <p>وصف سريع للخدمة.</p>
+    </div>
+    <div class="card">
+        <h3>الخدمة 2</h3>
+        <p>وصف سريع للخدمة.</p>
+    </div>
+    <div class="card">
+        <h3>الخدمة 3</h3>
+        <p>وصف سريع للخدمة.</p>
+    </div>
+</div>
+
+<div id="chat-box">
+    <h3>💬 مساعد الذكاء الاصطناعي</h3>
+    <div id="messages"></div>
+    <input id="msg" placeholder="اكتب رسالتك للذكاء الاصطناعي...">
+    <button onclick="sendMessage()">إرسال</button>
+</div>
+
+<script>
+async function sendMessage() {
+    const msg = document.getElementById("msg").value;
+    const messagesDiv = document.getElementById("messages");
+
+    messagesDiv.innerHTML += <p><b>أنت:</b> ${msg}</p>;
+    
+    const reply = await fetch("YOUR_BACKEND_URL/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: msg })
+    });
+
+    const data = await reply.json();
+
+    messagesDiv.innerHTML += <p><b>الذكاء الاصطناعي:</b> ${data.reply}</p>;
+    document.getElementById("msg").value = "";
+}
+</script>
+
+<footer>
+    © حقوق النشر محفوظة
+</footer>
+
+</body>
+</html>
